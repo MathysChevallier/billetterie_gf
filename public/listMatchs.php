@@ -1,6 +1,8 @@
 <?php
 
 $titrePage = "Programme des matchs";
+
+require __DIR__ . '/../includes/header.php';
 ?>
 
 <h1><?= $titrePage ?></h1>
@@ -38,3 +40,5 @@ $matchs = [
     <?php } ?>
 
 <?php } ?>
+
+<?php require __DIR__ . '/../includes/footer.php'; ?>

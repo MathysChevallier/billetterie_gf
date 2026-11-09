@@ -5,8 +5,6 @@ $titrePage = "Programme des matchs";
 
 <h1><?= $titrePage ?></h1>
 
-
-
 <?php
 $matchs = [
     [
@@ -17,7 +15,7 @@ $matchs = [
     [
         'Adversaire' => 'Saint Etienne',
         'Date' => '19/11/2026',
-        'Disponible' => true
+        'Disponible' => false
     ],
     [
         'Adversaire' => 'Reims',
@@ -26,13 +24,17 @@ $matchs = [
     ],
 ];
 
-echo $matchs['Adversaire'];
-
 ?>
 
 <?php foreach ($matchs as $match) { ?>
 
     <h2><?= $match['Adversaire'] ?></h2>
     <p>Date : <?= $match['Date'] ?></p>
+
+    <?php if ($match['Disponible']) { ?>
+        <p>Disponible</p>
+    <?php } else { ?>
+        <p>Guichets Fermés</p>
+    <?php } ?>
 
 <?php } ?>

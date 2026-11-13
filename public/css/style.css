@@ -1,0 +1,28 @@
+
+.tableau-matchs {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: white;
+}
+.tableau-matchs th, .tableau-matchs td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+.tableau-matchs th { background-color: #30475e; color: white; }
+.tableau-matchs tbody tr:nth-child(even) { background-color: #f5f7fa; }
+.tableau-matchs tbody tr:hover { background-color: #eaf2f8; }
+.tableau-matchs a { color: #1d3557; font-weight: bold; }
+
+/* Fiche détaillée */
+.fiche-match { max-width: 800px; margin: 30px auto; }
+.carte-match {
+    background-color: white;
+    padding: 24px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.carte-match h1 { margin-top: 0; color: #30475e; }
+.carte-match p { padding: 10px 0; border-bottom: 1px solid #eee; }

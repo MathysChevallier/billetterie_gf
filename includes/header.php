@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title><?= $titrePage ?></title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <nav>

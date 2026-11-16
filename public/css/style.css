@@ -1,28 +1,408 @@
+/* ==========================================================================
+   BILLETTERIE GF38 — ÉDITION "STADE DES ALPES // CYBER-ARENA"
+   Thème : Bleu Nuit Abyssal, Bleu GF38 Électrique & Cyan Glaciaire des Alpes
+   ========================================================================== */
 
-.tableau-matchs {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
-    background-color: white;
-}
-.tableau-matchs th, .tableau-matchs td {
-    padding: 12px 16px;
-    text-align: left;
-    border-bottom: 1px solid #ddd;
-}
-.tableau-matchs th { background-color: #30475e; color: white; }
-.tableau-matchs tbody tr:nth-child(even) { background-color: #f5f7fa; }
-.tableau-matchs tbody tr:hover { background-color: #eaf2f8; }
-.tableau-matchs a { color: #1d3557; font-weight: bold; }
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600;700&display=swap');
 
-/* Fiche détaillée */
-.fiche-match { max-width: 800px; margin: 30px auto; }
+:root {
+    --bg-void: #030812;               /* Noir-bleu nuit profond */
+    --bg-stadium: #071329;            /* Bleu nuit Stade des Alpes */
+    --glass-card: rgba(10, 26, 56, 0.68);
+    --glass-border: rgba(0, 212, 255, 0.28);
+    --gf-blue: #0055ff;               /* Bleu GF38 néon */
+    --gf-blue-bright: #0088ff;
+    --alps-cyan: #00f0ff;             /* Reflet glaciaire futuriste */
+    --white: #ffffff;
+    --text-silver: #cbd5e1;
+    --success-neon: #00ff88;
+    --danger-neon: #ff2a5f;
+    --glow-blue: 0 0 20px rgba(0, 136, 255, 0.45);
+    --glow-cyan: 0 0 18px rgba(0, 240, 255, 0.4);
+}
+
+/* ==========================================================================
+   1. RESET, SCROLLBAR & FOND STADE FUTURISTE
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-void);
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--gf-blue), var(--alps-cyan));
+    border-radius: 4px;
+}
+
+body {
+    font-family: 'Rajdhani', 'Segoe UI', sans-serif;
+    font-size: 1.1rem;
+    color: var(--white);
+    background-color: var(--bg-void);
+    /* Grille holographique + halos des projecteurs du Stade des Alpes */
+    background-image: 
+        radial-gradient(circle at 15% 10%, rgba(0, 102, 255, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(0, 240, 255, 0.15) 0%, transparent 40%),
+        linear-gradient(rgba(0, 212, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 212, 255, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. BARRE DE NAVIGATION HOLOGRAPHIQUE (header.php)
+   ========================================================================== */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(4, 12, 28, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 1rem 6%;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.6), 0 1px 15px rgba(0, 240, 255, 0.15);
+    margin-bottom: 3rem;
+}
+
+/* Badge virtuel GF38 intégré automatiquement à gauche du menu */
+nav::before {
+    content: "GF38 | Achetez vos billets de match";
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, var(--white), var(--alps-cyan));
+    -webkit-text-fill-color: transparent;
+    margin-right: auto;
+    text-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+}
+
+nav a {
+    color: var(--text-silver) !important;
+    background: transparent !important;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid transparent;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    transition: all 0.25s ease;
+}
+
+nav a:hover {
+    color: var(--white) !important;
+    background: rgba(0, 136, 255, 0.2) !important;
+    border-color: var(--alps-cyan);
+    box-shadow: var(--glow-cyan);
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   3. ALIGNEMENT & TITRES PRINCIPAUX (Toutes les pages)
+   ========================================================================== */
+body > h1,
+body > h2,
+body > p,
+body > a,
+body > td,
+body > pre,
+main {
+    width: 90%;
+    max-width: 920px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.3rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    margin-bottom: 2rem;
+    padding: 0.5rem 0 0.5rem 1.25rem;
+    border-left: 5px solid var(--alps-cyan);
+    background: linear-gradient(90deg, #ffffff 30%, #7dd3fc 100%);
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 12px rgba(0, 136, 255, 0.4));
+}
+
+/* ==========================================================================
+   4. CARTES DE MATCHS GLASSMORPHISM (listMatchs.php & detailMatchs.php)
+   ========================================================================== */
+h2 {
+    position: relative;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--glass-card);
+    backdrop-filter: blur(12px);
+    padding: 2.2rem 1.75rem 0.6rem 1.75rem;
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--glass-border);
+    border-left: 4px solid var(--gf-blue-bright);
+    border-right: 1px solid var(--glass-border);
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 -4px 25px rgba(0, 0, 0, 0.35);
+}
+
+/* Étiquette HUD automatique au-dessus de chaque adversaire */
+h2::before {
+    content: "🏟️ STADE DES ALPES";
+    position: absolute;
+    top: 0.75rem;
+    left: 1.75rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--alps-cyan);
+    text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+}
+
+/* Paragraphes attachés sous un h2 (Date & Statut dans detailMatchs.php) */
+h2 + p,
+h2 + p + p {
+    background: var(--glass-card);
+    backdrop-filter: blur(12px);
+    padding: 0.35rem 1.75rem;
+    color: var(--text-silver);
+    font-size: 1.15rem;
+    font-weight: 600;
+    border-left: 4px solid var(--gf-blue-bright);
+    border-right: 1px solid var(--glass-border);
+}
+
+h2 + p + p {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--glass-border);
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* Bloc bouton attaché sous h2 dans listMatchs.php (ton <td>) */
+td {
+    display: block;
+    background: var(--glass-card);
+    backdrop-filter: blur(12px);
+    padding: 0.5rem 1.75rem 1.5rem 1.75rem;
+    border-left: 4px solid var(--gf-blue-bright);
+    border-right: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--glass-border);
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* ==========================================================================
+   5. BOUTONS CYBER-SPORT Biseautés (clip-path & effet laser)
+   ========================================================================== */
+body > a,
+td a,
+main a,
+.carte-match a {
+    position: relative;
+    display: inline-block;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--white);
+    text-decoration: none;
+    background: linear-gradient(135deg, var(--gf-blue) 0%, #00a2ff 100%);
+    padding: 0.85rem 1.75rem;
+    margin-top: 0.75rem;
+    clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+    box-shadow: var(--glow-blue);
+    transition: all 0.25s ease;
+    overflow: hidden;
+}
+
+/* Reflet lumineux qui traverse le bouton au survol */
+body > a::after,
+td a::after,
+main a::after,
+.carte-match a::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    transform: skewX(-25deg);
+    transition: left 0.5s ease;
+}
+
+body > a:hover,
+td a:hover,
+main a:hover,
+.carte-match a:hover {
+    background: linear-gradient(135deg, #0077ff 0%, var(--alps-cyan) 100%);
+    color: var(--bg-void);
+    box-shadow: var(--glow-cyan);
+    transform: translateY(-2px) scale(1.02);
+}
+
+body > a:hover::after,
+td a:hover::after,
+main a:hover::after,
+.carte-match a:hover::after {
+    left: 140%;
+}
+Billetterie Stade des Alpes
+/* ==========================================================================
+   6. FICHE E-BILLET DÉTAIL D'UN MATCH (detailMatchs.php)
+   ========================================================================== */
+.fiche-match {
+    margin-bottom: 2.5rem;
+}
+
 .carte-match {
-    background-color: white;
-    padding: 24px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    position: relative;
+    background: linear-gradient(145deg, rgba(11, 31, 68, 0.85), rgba(5, 15, 36, 0.92));
+    backdrop-filter: blur(16px);
+    padding: 2.5rem;
+    border-radius: 16px;
+    border: 1px solid var(--alps-cyan);
+    box-shadow: 0 0 35px rgba(0, 136, 255, 0.25), inset 0 0 25px rgba(0, 240, 255, 0.08);
+    margin-bottom: 1.5rem;
 }
-.carte-match h1 { margin-top: 0; color: #30475e; }
-.carte-match p { padding: 10px 0; border-bottom: 1px solid #eee; }
+
+.carte-match::before {
+    content: "Reservez votre billet en ligne";
+    display: block;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    color: var(--alps-cyan);
+    margin-bottom: 0.75rem;
+}
+
+.carte-match h1 {
+    border-left: none;
+    padding-left: 0;
+    font-size: 2.1rem;
+    margin-bottom: 1rem;
+}
+
+.carte-match p {
+    font-size: 1.2rem;
+    color: var(--text-silver);
+    margin-bottom: 0.6rem;
+}
+
+/* ==========================================================================
+   7. BADGES DISPONIBILITÉ & BLOCS POO (fonctions.php & tests)
+   ========================================================================== */
+.badge-dispo {
+    display: inline-block;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 0.45rem 1rem;
+    border-radius: 4px;
+    margin: 0.5rem 0;
+}
+
+.dispo-ouverte {
+    background: rgba(0, 255, 136, 0.12);
+    color: var(--success-neon);
+    border: 1px solid var(--success-neon);
+    box-shadow: 0 0 12px rgba(0, 255, 136, 0.25);
+}
+
+.dispo-fermee {
+    background: rgba(255, 42, 95, 0.12);
+    color: var(--danger-neon);
+    border: 1px solid var(--danger-neon);
+    box-shadow: 0 0 12px rgba(255, 42, 95, 0.25);
+}
+
+pre {
+    background: rgba(2, 6, 16, 0.9);
+    color: var(--alps-cyan);
+    border: 1px solid var(--glass-border);
+    border-left: 4px solid var(--alps-cyan);
+    padding: 1.25rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    overflow-x: auto;
+    margin-top: 1.5rem;
+}
+
+/* ==========================================================================
+   8. FOOTER CYBER-ARENA (footer.php)
+   ========================================================================== */
+body > p:nth-last-of-type(2) {
+    display: none; /* Supprime la ligne de tirets "---" */
+}
+
+body > p:last-of-type {
+    width: 100%;
+    max-width: 100%;
+    margin-top: auto;
+    margin-bottom: 0;
+    padding: 1.5rem 5%;
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-silver);
+    background: rgba(3, 8, 18, 0.92);
+    border-top: 1px solid var(--glass-border);
+    box-shadow: 0 -5px 25px rgba(0, 136, 255, 0.15);
+}
+
+/* ==========================================================================
+   9. RESPONSIVE MOBILE
+   ========================================================================== */
+@media (max-width: 640px) {
+    nav {
+        flex-direction: column;
+        padding: 1rem;
+        gap: 0.75rem;
+    }
+
+    nav::before {
+        margin-right: 0;
+        margin-bottom: 0.25rem;
+    }
+
+    nav a {
+        width: 100%;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    h2 {
+        font-size: 1.2rem;
+    }
+}

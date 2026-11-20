@@ -17,3 +17,4 @@ function dispo_match(bool $dispo) {
         echo "Guichets Fermés";
     }
 }
+

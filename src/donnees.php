@@ -1,70 +1,17 @@
 <?php
+require_once __DIR__ . '/Model/Match.php';
+
 $matchs = [
-    [
-        'id' => 1,
-        'Adversaire' => 'Guingamp',
-        'Date' => '04/12/2026',
-        'Disponible' => true
-    ],
-    [
-        'id' => 2,
-        'Adversaire' => 'Sochaux',
-        'Date' => '02/01/2027',
-        'Disponible' => true
-    ],
-    [
-        'id' => 3,
-        'Adversaire' => 'Montpellier',
-        'Date' => '22/01/2027',
-        'Disponible' => true
-    ],
-    [
-        'id' => 4,
-        'Adversaire' => 'Saint Etienne',
-        'Date' => '05/02/2027',
-        'Disponible' => true
-    ],
-    [
-        'id' => 5,
-        'Adversaire' => 'Rodez',
-        'Date' => '19/02/2027',
-        'Disponible' => true
-    ],
-    [
-        'id' => 6,
-        'Adversaire' => 'Red Star',
-        'Date' => '05/03/2027',
-        'Disponible' => true
-    ],
-    [
-        'id' => 7,
-        'Adversaire' => 'Nantes',
-        'Date' => '19/03/2027',
-        'Disponible' => true
-    ],
-    [
-        'id' => 8,
-        'Adversaire' => 'Nancy',
-        'Date' => '16/04/2027',
-        'Disponible' => true
-    ],
-    [
-        'id' => 9,
-        'Adversaire' => 'Pau',
-        'Date' => '23/04/2027',
-        'Disponible' => true
-    ],
-    [
-        'id' => 10,
-        'Adversaire' => 'Laval',
-        'Date' => '07/05/2027',
-        'Disponible' => true
-    ],
-    [
-        'id' => 11,
-        'Adversaire' => 'Dunkerque',
-        'Date' => '22/05/2027',
-        'Disponible' => true
-    ],
+    new rencontre(1, 'Guingamp', new DateTime('2026-12-04'), true),
+    new rencontre(2, 'Sochaux', new DateTime('2027-01-02'), true),
+    new rencontre(3, 'Montpellier', new DateTime('2027-01-22'), true),
+    new rencontre(4, 'Saint Etienne', new DateTime('2027-02-05'), true),
+    new rencontre(5, 'Rodez', new DateTime('2027-02-19'), true),
+    new rencontre(6, 'Red Star', new DateTime('2027-03-05'), true),
+    new rencontre(7, 'Nantes', new DateTime('2027-03-19'), true),
+    new rencontre(8, 'Nancy', new DateTime('2027-04-16'), true),
+    new rencontre(9, 'Pau', new DateTime('2027-04-23'), true),
+    new rencontre(10, 'Laval', new DateTime('2027-05-07'), true),
+    new rencontre(11, 'Dunkerque', new DateTime('2027-05-22'), true),
 ];
 ?>

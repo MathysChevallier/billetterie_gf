@@ -23,9 +23,12 @@ if ($id !== false && $id !== null && $id > 0) {
         <p>Match introuvable.</p>
     <?php else: ?>
         <section class="carte-match">
-            <h1><?= htmlspecialchars($element['Adversaire']) ?></h1>
-            <p>Date : <?= htmlspecialchars($element['Date']) ?></p>
-            <p><?php dispo_match($element['Disponible']); ?></p>
+            <h2><?= htmlspecialchars($match->getAdversaire()) ?></h2>
+            <p><strong>Date :</strong>
+                <?= htmlspecialchars($match->getDate()->format('d/m/Y')) ?></p>
+            <p><strong>Prix :</strong> <?= htmlspecialchars(number_format($match->getPrix(), 2, ',', ' ')) ?> €</p>
+            <p><strong>Billetterie :</strong> <?php dispo_match($match->isDisponible()); ?></p>
+        </section>
     <?php endif; ?>
     <p><a href="listMatchs.php">Retour à la programmation</a></p>
 </main>

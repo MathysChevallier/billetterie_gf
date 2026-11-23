@@ -9,11 +9,13 @@ require __DIR__ . '/../includes/header.php';
 <h1><?= $titrePage ?></h1>
 
 
-<?php foreach ($matchs as $match) { ?>
+<?php 
 
-<h2> <?= $match['Adversaire'] ?></h2>
+foreach ($matchs as $match) { ?>
+
+<h2> <?= $match->getAdversaire() ?></h2>
     
-<td><a href="detailMatchs.php?id=<?= $match['id'] ?>">Voir le détail</a></td>
+<td><a href="detailMatchs.php?id=<?= $match->getId() ?>">Voir le détail</a></td>
 
 <?php } ?>
 

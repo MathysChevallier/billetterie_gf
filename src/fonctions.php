@@ -1,8 +1,9 @@
 <?php
-function rechercherParId(array $elements, int $id): ?array
+
+function rechercherParId(array $elements, int $id): ?Rencontre
 {
     foreach ($elements as $element) {
-        if ($element['id'] === $id) {
+        if ($element instanceof Rencontre && $element->getId() === $id) {
             return $element;
         }
     }
@@ -10,11 +11,11 @@ function rechercherParId(array $elements, int $id): ?array
     return null;
 }
 
-function dispo_match(bool $dispo) {
+function dispo_match(bool $dispo): void
+{
     if ($dispo) {
-        echo "Billetterie Ouverte";
+        echo '<span class="badge-dispo dispo-ouverte">Billetterie Ouverte</span>';
     } else {
-        echo "Guichets Fermés";
+        echo '<span class="badge-dispo dispo-fermee">Guichets Fermés</span>';
     }
 }
-

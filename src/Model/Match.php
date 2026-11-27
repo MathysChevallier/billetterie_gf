@@ -9,10 +9,10 @@ class Rencontre
     private bool $disponible;
 
     public function __construct(
-        int $id,
-        string $adversaire,
-        DateTime $date,
-        float $prix,
+        int $id, 
+        string $adversaire, 
+        DateTime $date, 
+        float $prix, 
         bool $disponible = true
     ) {
         $this->id = $id;

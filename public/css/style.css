@@ -460,3 +460,79 @@ footer {
         display: none;
     }
 }
+
+/* ==========================================================================
+   MISE EN FORME DATE & PRIX DANS LA FICHE DÉTAIL (.carte-match)
+   ========================================================================== */
+.carte-match p {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-left: 1.25rem; /* Retrait */
+    padding: 0.75rem 1rem;
+    border-bottom: 1px dashed var(--border-soft);
+}
+
+.carte-match p:last-of-type {
+    border-bottom: none;
+}
+
+.carte-match p strong {
+    color: var(--gf-navy);
+    font-weight: 700;
+}
+
+/* Alignement propre du bloc Date & Prix avec le bloc SOCHAUX */
+.carte-match h2 + p,
+.carte-match h2 + p + p {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 1.75rem;
+    padding-right: 1.75rem;
+    border-left-width: 6px;
+    border-right: 1px solid var(--border-soft);
+}
+
+.carte-match h2 + p {
+    border-top: 1px solid var(--border-soft);
+    border-radius: 0;
+    padding-top: 0.75rem;
+}
+
+.carte-match h2 + p + p {
+    border-radius: 0 0 18px 18px;
+}
+
+/* Valeurs (date, prix, billetterie) placées juste après les ":" */
+.carte-match p {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.45rem;
+}
+
+.carte-match p strong {
+    color: var(--gf-navy);
+    font-weight: 700;
+}
+
+.carte-match p .badge-dispo {
+    margin: 0;
+}
+
+/* Cadre propre pour la ligne Billetterie dans la fiche détail */
+.carte-match p:last-of-type {
+    margin-top: 0.85rem;
+    padding: 0.85rem 1.25rem;
+    background: #f8fbff;
+    border: 1px solid var(--border-soft);
+    border-left: 6px solid var(--turf-green);
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(7, 25, 54, 0.05);
+}
+
+/* Si guichets fermés, passe la bordure gauche en rouge */
+.carte-match p:last-of-type:has(.dispo-fermee) {
+    border-left-color: var(--red-card);
+}

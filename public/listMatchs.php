@@ -2,20 +2,22 @@
 
 $titrePage = "Programme des matchs";
 
-require_once __DIR__ . '/../src/donnees.php'; 
+require_once __DIR__ . '/../src/Database/matchs.php';
+$matchs = recupererMatchs();
 require __DIR__ . '/../includes/header.php';
 ?>
 
 <h1><?= $titrePage ?></h1>
 
 
-<?php 
+<?php
 
 foreach ($matchs as $match) { ?>
 
-<h2> <?= $match->getAdversaire() ?></h2>
-    
-<td><a href="detailMatchs.php?id=<?= $match->getId() ?>">Voir le détail</a></td>
+    <tr>
+        <td><?= htmlspecialchars($match->getAdversaire()) ?></td>
+        <td><a href="detailMatchs.php?id=<?= (int) $match->getId() ?>">Voir le détail</a></td>
+    </tr>
 
 <?php } ?>
 

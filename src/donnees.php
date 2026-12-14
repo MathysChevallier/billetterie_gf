@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/Model/Match.php';
+require_once __DIR__ . '/Model/Rencontre.php';
 
 $matchs = [
     new rencontre(1, 'Guingamp', new DateTime('2026-12-04 20:00:00'), 10.5, true),

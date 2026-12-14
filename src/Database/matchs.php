@@ -1,7 +1,7 @@
 <?php
 
 require_once __DIR__ . '/connexion.php';
-require_once __DIR__ . '/../Model/Match.php';
+require_once __DIR__ . '/../Model/Rencontre.php';
 
 function recupererMatchs(): array
 {
@@ -15,7 +15,7 @@ function recupererMatchs(): array
         $matchs[] = new Rencontre(
             (int) $ligne['id'],
             $ligne['adversaire'],
-            $ligne['date_heure'],
+            new DateTime($ligne['date_heure']),
             (int) $ligne['id_competition']
         );
     }

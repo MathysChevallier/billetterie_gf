@@ -532,7 +532,3 @@ footer {
     box-shadow: 0 4px 12px rgba(7, 25, 54, 0.05);
 }
 
-/* Si guichets fermés, passe la bordure gauche en rouge */
-.carte-match p:last-of-type:has(.dispo-fermee) {
-    border-left-color: var(--red-card);
-}

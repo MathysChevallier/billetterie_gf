@@ -13,12 +13,12 @@ require __DIR__ . '/../includes/header.php';
 <?php
 
 foreach ($matchs as $match) { ?>
-
+<table class="table-matchs">
     <tr>
-        <td><?= htmlspecialchars($match->getAdversaire()) ?></td>
-        <td><a href="detailMatchs.php?id=<?= (int) $match->getId() ?>">Voir le détail</a></td>
+        <td class="ligne-match"> <?= htmlspecialchars($match->getAdversaire()) ?></td>
+        <td class="adversaire"><a href="detailMatchs.php?id=<?= (int) $match->getId() ?>">Voir le détail</a></td>
     </tr>
-
+</table>
 <?php } ?>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>

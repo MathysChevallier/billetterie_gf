@@ -4,5 +4,5 @@ $matchs = recupererMatchs();
 var_dump($matchs);
 echo PHP_EOL . 'Liste des Matchs :' . PHP_EOL;
 foreach ($matchs as $match) {
-    echo $match['titre'] . PHP_EOL;
+    echo $match->getAdversaire() . PHP_EOL;
 }
